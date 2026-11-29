@@ -1,17 +1,28 @@
 {
  "watch": {
-  "2126934326415696140": {
-   "created": 1795935634,
-   "author": "KanBuilds",
-   "followers": 204,
-   "url": "https://x.com/KanBuilds/status/2126934326415696140",
+  "2127093651264115081": {
+   "created": 1795973620,
+   "author": "artemluko",
+   "followers": 555,
+   "url": "https://x.com/artemluko/status/2127093651264115081",
    "disc_score": 1,
+   "checks": {},
+   "promoted": false,
+   "miss": 0,
+   "added": 1795976033
+  },
+  "2127070087404253243": {
+   "created": 1795968002,
+   "author": "xs6wj",
+   "followers": 24,
+   "url": "https://x.com/xs6wj/status/2127070087404253243",
+   "disc_score": 17,
    "checks": {
-    "1": 1
+    "1": 17
    },
    "promoted": false,
    "miss": 0,
-   "added": 1795944604
+   "added": 1795976033
   }
  },
  "baseline": {
@@ -1547,6 +1558,10 @@
    [
     1795944604,
     1
+   ],
+   [
+    1795976033,
+    17
    ]
   ]
  },
