@@ -1,36 +1,99 @@
 {
  "watch": {
-  "2127093651264115081": {
-   "created": 1795973620,
-   "author": "artemluko",
-   "followers": 555,
-   "url": "https://x.com/artemluko/status/2127093651264115081",
-   "disc_score": 1,
-   "checks": {},
-   "promoted": false,
-   "miss": 0,
-   "added": 1795976033
-  },
-  "2127070087404253243": {
-   "created": 1795968002,
-   "author": "xs6wj",
-   "followers": 24,
-   "url": "https://x.com/xs6wj/status/2127070087404253243",
-   "disc_score": 17,
+  "2127179918152982982": {
+   "created": 1795994188,
+   "author": "OmarTechCat",
+   "followers": 17,
+   "url": "https://x.com/OmarTechCat/status/2127179918152982982",
+   "disc_score": 0,
    "checks": {
-    "1": 17
+    "1": 0
    },
    "promoted": false,
    "miss": 0,
-   "added": 1795976033
+   "added": 1795998137
+  },
+  "2127169192390696967": {
+   "created": 1795991631,
+   "author": "trustinstrpt",
+   "followers": 93,
+   "url": "https://x.com/trustinstrpt/status/2127169192390696967",
+   "disc_score": 0,
+   "checks": {
+    "1": 0
+   },
+   "promoted": false,
+   "miss": 0,
+   "added": 1795998137
+  },
+  "2127163717427011661": {
+   "created": 1795990325,
+   "author": "fois_fyi",
+   "followers": 303,
+   "url": "https://x.com/fois_fyi/status/2127163717427011661",
+   "disc_score": 5,
+   "checks": {
+    "1": 5
+   },
+   "promoted": false,
+   "miss": 0,
+   "added": 1795998137
+  },
+  "2127161706812195036": {
+   "created": 1795989846,
+   "author": "shubhgupta",
+   "followers": 794,
+   "url": "https://x.com/shubhgupta/status/2127161706812195036",
+   "disc_score": 0,
+   "checks": {
+    "1": 0
+   },
+   "promoted": false,
+   "miss": 0,
+   "added": 1795998137
+  },
+  "2127159960748413426": {
+   "created": 1795989430,
+   "author": "MananaSamuseva",
+   "followers": 5360,
+   "url": "https://x.com/MananaSamuseva/status/2127159960748413426",
+   "disc_score": 2,
+   "checks": {
+    "1": 2
+   },
+   "promoted": false,
+   "miss": 0,
+   "added": 1795998137
+  },
+  "2127154622351712365": {
+   "created": 1795988157,
+   "author": "shubhgupta",
+   "followers": 794,
+   "url": "https://x.com/shubhgupta/status/2127154622351712365",
+   "disc_score": 2,
+   "checks": {
+    "1": null
+   },
+   "promoted": false,
+   "miss": 0,
+   "added": 1795998137
+  },
+  "2127155200683319805": {
+   "created": 1795988295,
+   "author": "shubhgupta",
+   "followers": 794,
+   "url": "https://x.com/shubhgupta/status/2127155200683319805",
+   "disc_score": 2,
+   "checks": {
+    "1": null
+   },
+   "promoted": false,
+   "miss": 0,
+   "added": 1795998137
   }
  },
  "baseline": {
   "1": [
-   [
-    1790812288,
-    83
-   ],
    [
     1790829602,
     32
@@ -1562,6 +1625,26 @@
    [
     1795976033,
     17
+   ],
+   [
+    1795998138,
+    0
+   ],
+   [
+    1795998138,
+    0
+   ],
+   [
+    1795998138,
+    5
+   ],
+   [
+    1795998138,
+    0
+   ],
+   [
+    1795998138,
+    2
    ]
   ]
  },
