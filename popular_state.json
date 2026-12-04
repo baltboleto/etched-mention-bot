@@ -1,15 +1,60 @@
 {
- "watch": {},
+ "watch": {
+  "2128844554782519388": {
+   "created": 1796391068,
+   "author": "Wizardofdigi19",
+   "followers": 173,
+   "url": "https://x.com/Wizardofdigi19/status/2128844554782519388",
+   "disc_score": 0,
+   "checks": {
+    "1": null
+   },
+   "promoted": false,
+   "miss": 0,
+   "added": 1796400418
+  },
+  "2128844167011045809": {
+   "created": 1796390976,
+   "author": "habibismore",
+   "followers": 700,
+   "url": "https://x.com/habibismore/status/2128844167011045809",
+   "disc_score": 1,
+   "checks": {
+    "1": null
+   },
+   "promoted": false,
+   "miss": 0,
+   "added": 1796400418
+  },
+  "2128845432076071406": {
+   "created": 1796391277,
+   "author": "OfflineOnAir",
+   "followers": 9132,
+   "url": "https://x.com/OfflineOnAir/status/2128845432076071406",
+   "disc_score": 50,
+   "checks": {
+    "1": null
+   },
+   "promoted": false,
+   "miss": 0,
+   "added": 1796400418
+  },
+  "2128865911184740402": {
+   "created": 1796396160,
+   "author": "sonnet_xu",
+   "followers": 2153,
+   "url": "https://x.com/sonnet_xu/status/2128865911184740402",
+   "disc_score": 20,
+   "checks": {
+    "1": 22
+   },
+   "promoted": false,
+   "miss": 0,
+   "added": 1796400418
+  }
+ },
  "baseline": {
   "1": [
-   [
-    1791211368,
-    0
-   ],
-   [
-    1791211368,
-    37
-   ],
    [
     1791236541,
     0
@@ -1465,6 +1510,10 @@
    [
     1796294796,
     3
+   ],
+   [
+    1796400418,
+    22
    ]
   ]
  },
