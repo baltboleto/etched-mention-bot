@@ -1,15 +1,34 @@
 {
- "watch": {},
+ "watch": {
+  "2129507118931927281": {
+   "created": 1796549036,
+   "author": "SheriefFYI",
+   "followers": 6143,
+   "url": "https://x.com/SheriefFYI/status/2129507118931927281",
+   "disc_score": 3,
+   "checks": {
+    "1": 3
+   },
+   "promoted": false,
+   "miss": 0,
+   "added": 1796556718
+  },
+  "2129497495042674702": {
+   "created": 1796546741,
+   "author": "disperxo_inv",
+   "followers": 168,
+   "url": "https://x.com/disperxo_inv/status/2129497495042674702",
+   "disc_score": 0,
+   "checks": {
+    "1": null
+   },
+   "promoted": false,
+   "miss": 0,
+   "added": 1796556718
+  }
+ },
  "baseline": {
   "1": [
-   [
-    1791352984,
-    0
-   ],
-   [
-    1791352984,
-    0
-   ],
    [
     1791379684,
     0
@@ -1289,6 +1308,10 @@
    [
     1796400418,
     22
+   ],
+   [
+    1796556719,
+    3
    ]
   ]
  },
