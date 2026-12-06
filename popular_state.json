@@ -1,27 +1,7 @@
 {
- "watch": {
-  "2129325048595165420": {
-   "created": 1796505627,
-   "author": "ruthstarkman",
-   "followers": 2125,
-   "url": "https://x.com/ruthstarkman/status/2129325048595165420",
-   "disc_score": 0,
-   "checks": {},
-   "promoted": false,
-   "miss": 0,
-   "added": 1796507222
-  }
- },
+ "watch": {},
  "baseline": {
   "1": [
-   [
-    1791331829,
-    0
-   ],
-   [
-    1791331829,
-    1
-   ],
    [
     1791352984,
     0
