@@ -1,5 +1,63 @@
 {
- "watch": {},
+ "watch": {
+  "2130423837913403854": {
+   "created": 1796767598,
+   "author": "lam3560",
+   "followers": 146,
+   "url": "https://x.com/lam3560/status/2130423837913403854",
+   "disc_score": 0,
+   "checks": {},
+   "promoted": false,
+   "miss": 0,
+   "added": 1796768234
+  },
+  "2130416692480049395": {
+   "created": 1796765895,
+   "author": "brian_millot",
+   "followers": 3293,
+   "url": "https://x.com/brian_millot/status/2130416692480049395",
+   "disc_score": 0,
+   "checks": {},
+   "promoted": false,
+   "miss": 0,
+   "added": 1796768234
+  },
+  "2130415209642864675": {
+   "created": 1796765541,
+   "author": "shrimplythegoat",
+   "followers": 21,
+   "url": "https://x.com/shrimplythegoat/status/2130415209642864675",
+   "disc_score": 0,
+   "checks": {},
+   "promoted": false,
+   "miss": 0,
+   "added": 1796768234
+  },
+  "2130414420925018585": {
+   "created": 1796765353,
+   "author": "shrimplythegoat",
+   "followers": 21,
+   "url": "https://x.com/shrimplythegoat/status/2130414420925018585",
+   "disc_score": 1,
+   "checks": {},
+   "promoted": false,
+   "miss": 0,
+   "added": 1796768234
+  },
+  "2130396712623915118": {
+   "created": 1796761131,
+   "author": "ElvianaAi",
+   "followers": 120075,
+   "url": "https://x.com/ElvianaAi/status/2130396712623915118",
+   "disc_score": 0,
+   "checks": {
+    "1": 0
+   },
+   "promoted": false,
+   "miss": 0,
+   "added": 1796768234
+  }
+ },
  "baseline": {
   "1": [
    [
@@ -1236,6 +1294,10 @@
    ],
    [
     1796606892,
+    0
+   ],
+   [
+    1796768234,
     0
    ]
   ]
