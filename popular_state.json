@@ -1,23 +1,82 @@
 {
  "watch": {
-  "2130549960705732611": {
-   "created": 1796797668,
-   "author": "BitBracken",
-   "followers": 85,
-   "url": "https://x.com/BitBracken/status/2130549960705732611",
-   "disc_score": 1,
+  "2130785319360295345": {
+   "created": 1796853782,
+   "author": "sudonom",
+   "followers": 5,
+   "url": "https://x.com/sudonom/status/2130785319360295345",
+   "disc_score": 0,
    "checks": {},
    "promoted": false,
    "miss": 0,
-   "added": 1796799021
+   "added": 1796854397
+  },
+  "2130784599374459102": {
+   "created": 1796853611,
+   "author": "kouhxp",
+   "followers": 92,
+   "url": "https://x.com/kouhxp/status/2130784599374459102",
+   "disc_score": 0,
+   "checks": {},
+   "promoted": false,
+   "miss": 0,
+   "added": 1796854397
+  },
+  "2130772584820306070": {
+   "created": 1796850746,
+   "author": "RaisesQuestions",
+   "followers": 351,
+   "url": "https://x.com/RaisesQuestions/status/2130772584820306070",
+   "disc_score": 1,
+   "checks": {
+    "1": 1
+   },
+   "promoted": false,
+   "miss": 0,
+   "added": 1796854397
+  },
+  "2130763098575577562": {
+   "created": 1796848485,
+   "author": "SmolCompute",
+   "followers": 155,
+   "url": "https://x.com/SmolCompute/status/2130763098575577562",
+   "disc_score": 1,
+   "checks": {
+    "1": 1
+   },
+   "promoted": false,
+   "miss": 0,
+   "added": 1796854397
+  },
+  "2130755543400894708": {
+   "created": 1796846683,
+   "author": "tkanarsky",
+   "followers": 2094,
+   "url": "https://x.com/tkanarsky/status/2130755543400894708",
+   "disc_score": 10,
+   "checks": {
+    "1": 10
+   },
+   "promoted": false,
+   "miss": 0,
+   "added": 1796854397
+  },
+  "2130746755776159965": {
+   "created": 1796844588,
+   "author": "TeeBallTTU",
+   "followers": 37,
+   "url": "https://x.com/TeeBallTTU/status/2130746755776159965",
+   "disc_score": 6,
+   "checks": {
+    "1": null
+   },
+   "promoted": false,
+   "miss": 0,
+   "added": 1796854397
   }
  },
  "baseline": {
   "1": [
-   [
-    1791616182,
-    0
-   ],
    [
     1791678781,
     1
@@ -1253,6 +1312,18 @@
    [
     1796768234,
     0
+   ],
+   [
+    1796854400,
+    1
+   ],
+   [
+    1796854400,
+    1
+   ],
+   [
+    1796854400,
+    10
    ]
   ]
  },
