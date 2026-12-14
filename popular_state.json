@@ -1,48 +1,7 @@
 {
- "watch": {
-  "2132106559996223936": {
-   "created": 1797168791,
-   "author": "DenTheOueMent",
-   "followers": 23,
-   "url": "https://x.com/DenTheOueMent/status/2132106559996223936",
-   "disc_score": 0,
-   "checks": {
-    "1": null
-   },
-   "promoted": false,
-   "miss": 0,
-   "added": 1797179332
-  },
-  "2132146675082821795": {
-   "created": 1797178355,
-   "author": "mindcase_co",
-   "followers": 520,
-   "url": "https://x.com/mindcase_co/status/2132146675082821795",
-   "disc_score": 7,
-   "checks": {},
-   "promoted": false,
-   "miss": 0,
-   "added": 1797179332
-  }
- },
+ "watch": {},
  "baseline": {
   "1": [
-   [
-    1792004230,
-    0
-   ],
-   [
-    1792004230,
-    0
-   ],
-   [
-    1792004230,
-    0
-   ],
-   [
-    1792024368,
-    3
-   ],
    [
     1792076639,
     1
