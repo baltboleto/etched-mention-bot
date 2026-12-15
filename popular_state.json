@@ -1,25 +1,21 @@
 {
  "watch": {
-  "2132643213659795938": {
-   "created": 1797296739,
-   "author": "Tiffanynggg",
-   "followers": 28,
-   "url": "https://x.com/Tiffanynggg/status/2132643213659795938",
+  "2132940731019084144": {
+   "created": 1797367673,
+   "author": "kfirgollan",
+   "followers": 231,
+   "url": "https://x.com/kfirgollan/status/2132940731019084144",
    "disc_score": 1,
    "checks": {
     "1": 1
    },
    "promoted": false,
    "miss": 0,
-   "added": 1797302963
+   "added": 1797374919
   }
  },
  "baseline": {
   "1": [
-   [
-    1792186401,
-    1
-   ],
    [
     1792194885,
     0
@@ -1162,6 +1158,10 @@
    ],
    [
     1797302963,
+    1
+   ],
+   [
+    1797374919,
     1
    ]
   ]
