@@ -1,33 +1,7 @@
 {
- "watch": {
-  "2132940731019084144": {
-   "created": 1797367673,
-   "author": "kfirgollan",
-   "followers": 231,
-   "url": "https://x.com/kfirgollan/status/2132940731019084144",
-   "disc_score": 1,
-   "checks": {
-    "1": 1
-   },
-   "promoted": false,
-   "miss": 0,
-   "added": 1797374919
-  }
- },
+ "watch": {},
  "baseline": {
   "1": [
-   [
-    1792194885,
-    0
-   ],
-   [
-    1792194885,
-    2
-   ],
-   [
-    1792223966,
-    0
-   ],
    [
     1792259815,
     2
