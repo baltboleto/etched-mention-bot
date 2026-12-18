@@ -1,17 +1,30 @@
 {
  "watch": {
-  "2133921448506917083": {
-   "created": 1797601494,
-   "author": "xinnythepooh",
-   "followers": 41,
-   "url": "https://x.com/xinnythepooh/status/2133921448506917083",
-   "disc_score": 1,
+  "2133987568618479717": {
+   "created": 1797617258,
+   "author": "AstasiaMyers",
+   "followers": 7722,
+   "url": "https://x.com/AstasiaMyers/status/2133987568618479717",
+   "disc_score": 0,
    "checks": {
-    "1": 1
+    "1": 0
    },
    "promoted": false,
    "miss": 0,
-   "added": 1797606891
+   "added": 1797623395
+  },
+  "2133981461879599232": {
+   "created": 1797615802,
+   "author": "AstasiaMyers",
+   "followers": 7722,
+   "url": "https://x.com/AstasiaMyers/status/2133981461879599232",
+   "disc_score": 0,
+   "checks": {
+    "1": 0
+   },
+   "promoted": false,
+   "miss": 0,
+   "added": 1797623395
   }
  },
  "baseline": {
@@ -1123,6 +1136,14 @@
    [
     1797606895,
     1
+   ],
+   [
+    1797623398,
+    0
+   ],
+   [
+    1797623398,
+    0
    ]
   ]
  },
