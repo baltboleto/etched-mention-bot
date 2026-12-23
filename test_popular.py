@@ -112,12 +112,12 @@ def run():
 
     pop.STATE_FILE = os.path.join(tmp, "popular_state.json")
     old_time, old_batch, old_deliver = pop.time, pop.batch_fetch, pop.deliver
-    old_seen, old_key = m.STATE_FILE, m.TWAPI_KEY
+    old_seen, old_key = m.STATE_FILE, m.SORSA_API_KEY
     pop.time = types.SimpleNamespace(time=lambda: clock["now"])
     pop.batch_fetch = lambda want: {i: fleet[i] for i in want if fleet.get(i)}
     pop.deliver = lambda fb, blocks: delivered.append(fb) or True
     m.STATE_FILE = os.path.join(tmp, "empty_seen.json")   # bootstrap: nothing to seed from
-    m.TWAPI_KEY = "test-key"
+    m.SORSA_API_KEY = "test-key"
     sys.argv = [a for a in sys.argv if a != "--dry"]
 
     # A: viral from minute one. B: dud. C: gets deleted. D: modest but 200k account.
@@ -166,7 +166,7 @@ def run():
     check("promotions logged", len(s["promoted"]) == 2)
 
     pop.time, pop.batch_fetch, pop.deliver = old_time, old_batch, old_deliver
-    m.STATE_FILE, m.TWAPI_KEY = old_seen, old_key
+    m.STATE_FILE, m.SORSA_API_KEY = old_seen, old_key
 
     # ================================================================ linkedin lifecycle
     print()
