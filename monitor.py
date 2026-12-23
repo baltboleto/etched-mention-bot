@@ -20,12 +20,12 @@ Routing:
   confident NOT Etched        -> dropped (we looked, it isn't us)
   unsure / unreadable         -> REVIEW thread (nothing vanishes; main stays clean)
 
-Data source : twitterapi.io  /twitter/tweet/advanced_search  ($0.00015 / tweet)
+Data source : Sorsa API  POST /v3/search-tweets
 Judge       : Anthropic Messages API, claude-haiku-4-5, structured outputs (guaranteed JSON)
 Delivery    : Slack incoming webhook (main) + optional bot-token thread (review)
 
 Required env:
-  TWAPI_KEY            twitterapi.io API key
+  SORSA_API_KEY        Sorsa API key
   SLACK_WEBHOOK_URL    incoming webhook for confirmed mentions (main channel)
 Optional env:
   ANTHROPIC_API_KEY         enables the Claude judge (without it, ambiguous items go to review)
@@ -38,14 +38,14 @@ Optional env:
 import json, os, re, sys, time, html, datetime, urllib.parse, urllib.request, urllib.error
 
 # ------------------------------------------------------------------ config
-TWAPI_KEY     = os.environ.get("TWAPI_KEY", "")
+SORSA_API_KEY = os.environ.get("SORSA_API_KEY", "").strip()
 ANTHROPIC_KEY = os.environ.get("ANTHROPIC_API_KEY", "")
 SLACK_MAIN    = os.environ.get("SLACK_WEBHOOK_URL", "")
 SLACK_BOT_TOKEN     = os.environ.get("SLACK_BOT_TOKEN", "")
 SLACK_REVIEW_CHANNEL = os.environ.get("SLACK_REVIEW_CHANNEL", "")
 SLACK_REVIEW_WEBHOOK = os.environ.get("SLACK_REVIEW_WEBHOOK_URL", "")
 
-SEARCH_BASE = "https://api.twitterapi.io/twitter/tweet/advanced_search"
+SORSA_BASE = "https://api.sorsa.io/v3/"
 JUDGE_MODEL = "claude-haiku-4-5-20251001"
 STATE_FILE  = os.path.join(os.path.dirname(__file__), "state.json")
 
@@ -117,6 +117,8 @@ def _post_json(url, payload, headers=None, retries=4):
     hdr = {"Content-Type": "application/json"}
     if headers: hdr.update(headers)
     req = urllib.request.Request(url, data=body, headers=hdr, method="POST")
+    if url.startswith(SORSA_BASE):
+        req.add_unredirected_header("ApiKey", SORSA_API_KEY)
     for attempt in range(retries):
         try:
             with urllib.request.urlopen(req, timeout=40) as r:
@@ -152,21 +154,44 @@ def fetch_url_text(url):
     except Exception:
         return (None, None)
 
-# ------------------------------------------------------------------ twitterapi.io
-def search(query, since_epoch, max_pages=15):
-    out, cursor, pages = [], "", 0
-    full_q = f"{query} since_time:{since_epoch}"
-    while pages < max_pages:
-        qs = urllib.parse.urlencode({"query": full_q, "queryType": "Latest", "cursor": cursor})
-        d = _get_json(f"{SEARCH_BASE}?{qs}", {"X-API-Key": TWAPI_KEY})
-        tweets = d.get("tweets") or (d.get("data", {}) or {}).get("tweets") or []
-        if not tweets: break
-        out.extend(tweets)
-        pages += 1
-        if not d.get("has_next_page"): break
-        cursor = d.get("next_cursor") or ""
-        if not cursor: break
+# ------------------------------------------------------------------ X data
+def _tweet(t):
+    """Keep the classifier, Slack formatter and popularity scores on one shape."""
+    user = t.get("user") or {}
+    urls = [{"url": e["link"]} for e in t.get("entities") or []
+            if e.get("type") == "url" and e.get("link")]
+    return {
+        "id": t["id"], "text": t["full_text"], "createdAt": t["created_at"],
+        "lang": t.get("lang"), "inReplyToUsername": t.get("in_reply_to_username"),
+        "author": {"userName": user.get("username"), "followers": user.get("followers_count")},
+        "entities": {"urls": urls},
+        "quoted_tweet": _tweet(t["quoted_status"]) if t.get("quoted_status") else None,
+        "retweeted_tweet": _tweet(t["retweeted_status"]) if t.get("retweeted_status") else None,
+        "likeCount": t.get("likes_count", 0), "retweetCount": t.get("retweet_count", 0),
+        "quoteCount": t.get("quote_count", 0), "replyCount": t.get("reply_count", 0),
+        "bookmarkCount": t.get("bookmark_count", 0), "viewCount": t.get("view_count", 0),
+    }
+
+def sorsa_tweets(route, payload, max_pages=1):
+    if not SORSA_API_KEY:
+        raise RuntimeError("Set SORSA_API_KEY before reading X")
+    out, cursors = [], set()
+    for _ in range(max_pages):
+        data = json.loads(_post_json(SORSA_BASE + route, payload))
+        if not isinstance(data.get("tweets"), list):
+            raise ValueError("Missing tweets in Sorsa response")
+        out.extend(_tweet(t) for t in data["tweets"])
+        cursor = data.get("next_cursor")
+        if not cursor or cursor in cursors:
+            break
+        cursors.add(cursor)
+        payload = dict(payload, next_cursor=cursor)
     return out
+
+def search(query, since_epoch, max_pages=15):
+    return sorsa_tweets("search-tweets", {
+        "query": f"{query} since_time:{since_epoch}", "order": "latest",
+    }, max_pages)
 
 def author_of(sub):
     if isinstance(sub, dict):
@@ -466,8 +491,8 @@ def save_state(state):
 
 # ------------------------------------------------------------------ main
 def main():
-    if not TWAPI_KEY or not SLACK_MAIN:
-        print("FATAL: set TWAPI_KEY and SLACK_WEBHOOK_URL", file=sys.stderr); sys.exit(1)
+    if not SORSA_API_KEY or not SLACK_MAIN:
+        print("FATAL: set SORSA_API_KEY and SLACK_WEBHOOK_URL", file=sys.stderr); sys.exit(1)
     dry = "--dry" in sys.argv
 
     state = load_state()
@@ -486,6 +511,7 @@ def main():
                     fetched[tid] = t; seen_this_run.add(tid)
         except Exception as e:
             print(f"[search error] {q!r}: {e}", flush=True)
+            raise  # Do not advance last_run_epoch past a failed search.
     print(f"[gather] {len(fetched)} new candidate tweets since {since}", flush=True)
 
     # 2) classify. Build a judge queue; resolve bare links along the way.
