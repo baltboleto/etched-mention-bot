@@ -22,7 +22,7 @@ jobs:
 
       - name: Backfill
         env:
-          TWAPI_KEY: ${{ secrets.TWAPI_KEY }}
+          SORSA_API_KEY: ${{ secrets.SORSA_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
           SLACK_POPULAR_CHANNEL: ${{ secrets.SLACK_POPULAR_CHANNEL }}

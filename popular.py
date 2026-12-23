@@ -11,7 +11,7 @@ How "popular" is decided (three parts, no magic):
                excluded on purpose: they're bot-inflated and follower-driven;
                amplification and engagement are what we're after.
   one look     each watched post is re-fetched ONCE, ~1h after it was posted
-               (one $0.00015 fetch per mention). A post that's already hot at
+               (one batched check per mention). A post that's already hot at
                discovery is checked immediately instead. If a workflow outage
                makes us miss the ~1h window, the post is skipped, not measured
                stale.
@@ -28,7 +28,7 @@ How "popular" is decided (three parts, no magic):
                us is traction even before the likes pile up.
 
 Cold start: the first run seeds the percentile baseline from history. It
-re-fetches the newest candidate ids in monitor's state.json (one-time, ~$0.30),
+re-fetches the newest candidate ids in monitor's state.json (one-time),
 keeps the structural accepts, and back-scales their near-final scores to ~1h
 age with a standard engagement-accrual factor.
 
@@ -36,8 +36,7 @@ Each post is measured once, promoted at most once, and forgotten after a few
 hours. --dry prints would-be promotions and saves no state (a later real run
 redoes the same checks).
 
-Data source : twitterapi.io  /twitter/tweets  (batch of 50, $0.00015/tweet;
-              steady state is a few dollars a month)
+Data source : Sorsa API  POST /v3/tweet-info-bulk  (batches of 50)
 Delivery    : SLACK_POPULAR_WEBHOOK_URL webhook, or SLACK_BOT_TOKEN +
               SLACK_POPULAR_CHANNEL via chat.postMessage (invite the bot!)
 State       : popular_state.json (committed by the workflow, like state.json)
@@ -46,7 +45,7 @@ Runs right after monitor.py in the same job. monitor.py appends its accepts to
 the watchlist via watch_tweets(); this script re-checks and promotes.
 """
 
-import json, os, sys, time, datetime, urllib.parse
+import json, os, sys, time, datetime
 
 import monitor as mon   # shared http helpers, slack senders, translate, fmt
 
@@ -176,23 +175,23 @@ def due_cp(rec, age_h, checkpoints):
     due = [cp for cp in checkpoints if cp <= age_h and str(cp) not in rec["checks"]]
     return due[-1] if due else None
 
-# ------------------------------------------------------------------ twitterapi.io
+# ------------------------------------------------------------------ X data
 def batch_fetch(ids):
     """Current engagement for up to 50 ids per call. Deleted/protected tweets
     simply don't come back."""
     out = {}
     for i in range(0, len(ids), 50):
-        qs = urllib.parse.urlencode({"tweet_ids": ",".join(ids[i:i + 50])})
-        d = mon._get_json(f"https://api.twitterapi.io/twitter/tweets?{qs}", {"X-API-Key": mon.TWAPI_KEY})
-        for t in (d.get("tweets") or []):
-            out[str(t.get("id"))] = t
+        batch = ids[i:i + 50]
+        for t in mon.sorsa_tweets("tweet-info-bulk", {"tweet_links": batch}):
+            if t["id"] in batch:
+                out[t["id"]] = t
     return out
 
 # ------------------------------------------------------------------ bootstrap
 def bootstrap(state, now):
     """One-time seed of the percentile baseline from what Etched mentions
     actually score, so day one isn't guesswork. Refetches the newest candidate
-    ids from monitor's state.json (~$0.30 one-time), keeps the structural
+    ids from monitor's state.json, keeps the structural
     accepts at near-final age (1-45 days), back-scales with ACCRUAL."""
     try:
         with open(mon.STATE_FILE) as f:
@@ -277,8 +276,8 @@ def deliver(fb, blocks):
 
 # ------------------------------------------------------------------ main
 def run():
-    if not mon.TWAPI_KEY:
-        print("FATAL: set TWAPI_KEY", file=sys.stderr)
+    if not mon.SORSA_API_KEY:
+        print("FATAL: set SORSA_API_KEY", file=sys.stderr)
         sys.exit(1)
     dry = "--dry" in sys.argv
     state = load_state()
