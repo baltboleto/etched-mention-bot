@@ -34,13 +34,12 @@ How a post qualifies:
 | big-account rule | ≥100k followers qualifies at half the bar | — |
 
 The percentile baseline self-seeds on the first run from recent history in `state.json`
-(one-time ~$0.30 of twitterapi.io refetches); LinkedIn starts on floors and learns as it goes.
+(a one-time batch lookup of X posts); LinkedIn starts on floors and learns as it goes.
 Each post is promoted at most once. State lives in `popular_state.json` / `popular_linkedin_state.json`.
 
 Setup: just invite the bot (the `SLACK_BOT_TOKEN` one) to the popular channel — the channel id
 defaults in code. Secrets `SLACK_POPULAR_CHANNEL` / `SLACK_POPULAR_WEBHOOK_URL` override it if
-ever needed. Running cost: one fetch per mention — well under $1/month of twitterapi.io,
-~$1-2/month of Apify (`apimaestro/linkedin-post-detail`, $5/1k).
+ever needed. X engagement checks run in batches of 50. LinkedIn uses Apify (`apimaestro/linkedin-post-detail`, $5/1k).
 Test offline with `python3 test_popular.py`; dry-run with `python3 popular.py --dry`.
 
 ## One-time setup (~10 minutes)
@@ -63,7 +62,7 @@ GitHub repo → **Settings → Secrets and variables → Actions → New reposit
 
 | Secret | Value | Required |
 |--------|-------|----------|
-| `TWAPI_KEY` | your twitterapi.io key | yes |
+| `SORSA_API_KEY` | new Sorsa key for X search, quote lookup and engagement checks | yes |
 | `SLACK_WEBHOOK_URL` | the webhook from step 2 | yes |
 | `ANTHROPIC_API_KEY` | Anthropic API key (enables the smart Tier-B judge) | recommended |
 | `SLACK_REVIEW_WEBHOOK_URL` | second webhook for "needs a look" items | optional |
@@ -77,7 +76,7 @@ After that it runs on its own every 15 min.
 
 ## Test locally first
 ```bash
-export TWAPI_KEY=...            # required
+export SORSA_API_KEY=...        # required
 export ANTHROPIC_API_KEY=...    # optional but recommended
 python3 monitor.py --dry        # prints what it WOULD post, sends nothing, saves no state
 ```
@@ -91,5 +90,6 @@ All knobs are constants at the top of `monitor.py`:
 - Retweets: queries use `-filter:retweets` (drops pure re-shares). Remove it to include raw RTs.
 
 ## Cost
-Pennies/month. Search is $0.00015/tweet; the Haiku judge only runs on the ambiguous slice and each
-call is a fraction of a cent. A quiet day is well under $1 all-in.
+Sorsa receives the search queries and public post IDs. Search pages, quote pages and
+batch lookups can incur charges, including during dry runs. Check your plan before
+enabling the schedule or running a backfill. Do not reuse the old TwitterAPI.io key.

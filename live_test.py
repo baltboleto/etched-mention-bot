@@ -4,7 +4,7 @@ Live end-to-end test (keys via env). Runs the REAL pipeline in --dry mode:
 no Slack posts, no state saved. Reduced lookback + low judge cap = fast & cheap.
 
   Part A: judge a few synthetic tweets  -> proves the Anthropic leg + JSON parsing
-  Part B: live twitterapi.io search     -> classify + judge + route (what it WOULD post)
+  Part B: live Sorsa search             -> classify + judge + route (what it WOULD post)
 """
 import sys, monitor as m
 

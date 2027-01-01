@@ -20,7 +20,7 @@ Usage: python backfill_popular.py [hours=48] [--dry] [--skip=id1,id2,...]
        --skip  tweet ids to leave out of posting (e.g. already posted earlier)
 """
 
-import sys, time, urllib.parse
+import sys, time
 
 import monitor as mon
 import popular as pop
@@ -41,23 +41,11 @@ def own_handle(t):
     return ((t.get("author") or {}).get("userName") or "").lower()
 
 def quotes_of(tid, max_pages=3):
-    out, cursor = [], ""
-    for _ in range(max_pages):
-        qs = urllib.parse.urlencode({"tweetId": tid, "cursor": cursor})
-        d = mon._get_json(f"https://api.twitterapi.io/twitter/tweet/quotes?{qs}",
-                          {"X-API-Key": mon.TWAPI_KEY})
-        tws = d.get("tweets") or []
-        out.extend(tws)
-        if not d.get("has_next_page"):
-            break
-        cursor = d.get("next_cursor") or ""
-        if not cursor:
-            break
-    return out
+    return mon.sorsa_tweets("quotes", {"tweet_link": tid}, max_pages)
 
 def main():
-    if not mon.TWAPI_KEY:
-        print("FATAL: set TWAPI_KEY", file=sys.stderr)
+    if not mon.SORSA_API_KEY:
+        print("FATAL: set SORSA_API_KEY", file=sys.stderr)
         sys.exit(1)
     now = int(time.time())
     since = now - int(HOURS * 3600)
